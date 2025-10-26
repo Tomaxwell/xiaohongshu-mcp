@@ -36,7 +36,18 @@ func main() {
 	logrus.Infof("当前登录状态: %v", status)
 
 	if status {
-		return
+		// 如果已经登录，直接导航到小红书主页显示登录状态
+		logrus.Info("已登录，打开小红书主页...")
+		if err := page.Navigate("https://www.xiaohongshu.com"); err != nil {
+			logrus.Fatalf("failed to navigate to homepage: %v", err)
+		}
+
+		// 等待用户手动关闭浏览器
+		logrus.Info("浏览器已打开，请手动关闭浏览器窗口来退出程序")
+		page.WaitLoad()
+
+		// 等待用户交互
+		select {}
 	}
 
 	// 开始登录流程
